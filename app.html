@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>가만</title>
+<meta name="description" content="가만히 두어도 창가에서 자라는 식물">
+<meta name="theme-color" content="#efe3c8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="가만">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+:root{--paper:#efe3c8;--char:#36302a;--sub:#8a7f68;}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#1b1813;font-family:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  color:var(--char);display:flex;align-items:center;justify-content:center;overflow:hidden;
+  user-select:none;-webkit-user-select:none}
+#app{position:relative;width:min(100vw,56vh);max-width:440px;height:min(177vw,100vh);
+  background:var(--paper);overflow:hidden}
+svg{display:block;width:100%;height:100%}
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.72;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size:150px 150px}
+.plant{transform-box:fill-box;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
+.plant.poke{animation:poke 1.1s ease-out}
+@keyframes poke{0%{transform:rotate(0)}15%{transform:rotate(5deg)}40%{transform:rotate(-3.5deg)}65%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+.cloud{animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-70px)}to{transform:translateX(230px)}}
+.ff{animation:bob ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(0,0)}50%{transform:translate(8px,-10px)}}
+@media (prefers-reduced-motion:reduce){.plant,.cloud,.ff{animation:none}}
+
+.ui{position:absolute;left:0;right:0;bottom:0;padding:14px 16px 20px;display:flex;align-items:center;
+  gap:10px;pointer-events:none}
+.btn{pointer-events:auto;width:44px;height:44px;border-radius:14px;background:#efe3c8;border:1.5px solid #d9c9a4;
+  display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 8px rgba(50,38,20,.18)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:22px;height:22px}
+.spacer{flex:1}
+.namebox{pointer-events:auto;position:absolute;left:50%;top:0;transform:translateX(-50%)}
+.toast{position:absolute;left:50%;bottom:86px;transform:translateX(-50%) translateY(10px);opacity:0;
+  background:rgba(54,48,42,.92);color:#f2e8d0;font-size:13px;font-weight:700;padding:9px 15px;border-radius:999px;
+  transition:.4s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.namedlg{position:absolute;inset:0;background:rgba(27,24,19,.55);display:none;align-items:center;justify-content:center;z-index:9;padding:24px}
+.namedlg.on{display:flex}
+.card{background:var(--paper);border-radius:18px;padding:20px 18px;width:100%;max-width:300px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.card h3{font-size:16px;margin-bottom:4px}
+.card p{font-size:12.5px;color:var(--sub);margin-bottom:14px;line-height:1.5}
+.card input{width:100%;font-size:16px;padding:11px 13px;border:1.5px solid #d9c9a4;border-radius:11px;
+  background:#f7efd d;background:#f7efdd;font-family:inherit;font-weight:700;color:var(--char);outline:none}
+.card input:focus{border-color:#2f7a72}
+.card .go{margin-top:12px;background:#2f7a72;color:#fff;text-align:center;padding:12px;border-radius:11px;font-weight:800;cursor:pointer}
+.card .go2{background:#efe6d1;color:#33302b;text-align:center;padding:12px 16px;border-radius:11px;font-weight:800;cursor:pointer;flex:0 0 auto}
+.fopts{display:flex;gap:9px;margin-top:4px}
+.fopt{flex:1;background:#f7efdd;border:1.5px solid #e2d4b4;border-radius:14px;padding:9px 5px 7px;text-align:center;cursor:pointer}
+.fopt.on{border-color:#2f7a72;box-shadow:0 0 0 2px #2f7a72 inset}
+.fopt svg{width:100%;height:auto;display:block}
+.fopt span{font-size:12px;font-weight:700;color:#4a4335;display:block;margin-top:3px}
+#fcanvas{width:100%;height:auto;background:#f7efdd;border-radius:12px;border:1px solid #e2d4b4;touch-action:none;display:block;margin-top:4px}
+.fpal{display:flex;gap:9px;justify-content:center;margin-top:10px;align-items:center}
+.fsw{width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.12);cursor:pointer}
+.fsw.on{box-shadow:0 0 0 3px #33302b}
+</style>
+</head>
+<body>
+<div id="app">
+  <svg id="scene" viewBox="0 0 300 520" xmlns="http://www.w3.org/2000/svg" aria-label="가만"></svg>
+  <div class="grain"></div>
+
+  <div class="ui">
+    <div class="btn" id="mute" title="소리">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#36302a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="mute-ico"></svg>
+    </div>
+    <div class="btn" id="water" title="물 주기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#36302a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h8l3-3v6a4 4 0 0 1-4 4H6a3 3 0 0 1-3-3z"/><path d="M14 10l5-3"/><path d="M19 7c1 1.6 1 3.4 0 5"/></svg>
+    </div>
+    <div class="btn" id="flowerbtn" title="꽃 고르기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#36302a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4"/><path d="M12 9.6V6M12 14.4V18M9.6 12H6M14.4 12H18M9.9 9.9 7.6 7.6M16.4 7.6l-2.3 2.3M9.9 14.1 7.6 16.4M14.1 14.1l2.3 2.3"/></svg>
+    </div>
+    <div class="btn" id="info" title="가만">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#36302a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.6" r=".9" fill="#36302a"/></svg>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="namedlg" id="namedlg">
+    <div class="card">
+      <h3>이 아이 이름은?</h3>
+      <p>지어주면 창가에서 같이 지내요. 언제든 바꿔도 돼요.</p>
+      <input id="nameinput" maxlength="8" placeholder="예) 가만이" />
+      <div class="go" id="namego">정했어요</div>
+    </div>
+  </div>
+
+  <div class="namedlg" id="flowerdlg">
+    <div class="card" id="flowercard">
+      <h3>어떤 꽃을 피울까?</h3>
+      <p>2주 뒤 만개하면 이 꽃이 펴요. 언제든 바꿀 수 있어요.</p>
+      <div class="fopts">
+        <div class="fopt on" data-f="daisy"><svg viewBox="0 0 60 60" id="pv-daisy"></svg><span>데이지</span></div>
+        <div class="fopt" data-f="riso"><svg viewBox="0 0 60 60" id="pv-riso"></svg><span>리소</span></div>
+        <div class="fopt" data-f="custom"><svg viewBox="0 0 60 60"><text x="30" y="40" text-anchor="middle" font-size="30">✏️</text></svg><span>직접 그리기</span></div>
+      </div>
+    </div>
+    <div class="card" id="drawcard" style="display:none">
+      <h3>꽃을 그려봐 🌼</h3>
+      <p>동그라미 안에 그려요. 리소 잉크 4색.</p>
+      <canvas id="fcanvas" width="540" height="440"></canvas>
+      <div class="fpal" id="fpal"></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <div class="go2" id="fdraw-clear">지우기</div>
+        <div class="go" id="fdraw-save" style="flex:1">이 꽃으로</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const SVGNS="http://www.w3.org/2000/svg";
+const scene=document.getElementById('scene');
+const qs=new URLSearchParams(location.search);
+
+/* ---------- 팔레트 ---------- */
+const C={char:"#36302a",frame:"#4a3b2c",brick:"#c0553c",teal:"#578a78",must:"#e0a92e",blue:"#33496f",
+  rain:"#7d93a6",paper:"#efe3c8",soil:"#5a4632",sillTop:"#d8a63c",sillFront:"#b98a3e"};
+const SKY={day:"#b4ccc7",eve:"#caa06a",night:"#2e3d5c",over:"#9aacae",cloudday:"#bcc9c5",cloudnight:"#3a4b6b"};
+
+/* ---------- 상태 (localStorage) ---------- */
+const DAY=86400000, BLOOM_DAYS=14;
+function loadState(){
+  let s=null;
+  try{ s=JSON.parse(localStorage.getItem('gaman')||'null'); }catch(e){}
+  if(!s||!s.plantedAt){
+    s={plantedAt:Date.now(), name:"", seeds:0, watered:0, muted:true, seen:Date.now(), potColor:C.brick, flower:"daisy", customF:null, setup:false};
+    save(s);
+  }
+  return s;
+}
+function save(s){ try{ localStorage.setItem('gaman',JSON.stringify(s)); }catch(e){} }
+let state=loadState();
+
+/* 성장도 0~1+ (1=만개). 데모용 ?g= 로 강제 */
+function growth(){
+  if(qs.has('g')) return parseFloat(qs.get('g'));
+  const el=Date.now()-state.plantedAt;
+  return el/(BLOOM_DAYS*DAY);
+}
+
+/* ---------- 시간대 ---------- */
+function timeOfDay(){
+  if(qs.has('tod')) return qs.get('tod');
+  const h=new Date().getHours();
+  if(h>=6&&h<17) return 'day';
+  if(h>=17&&h<20) return 'eve';
+  return 'night';
+}
+function clockText(){
+  if(qs.has('tod')){ const mp={day:'오후 1:40',eve:'오후 6:20',night:'밤 10:40'}; return mp[qs.get('tod')]||'오후 1:40'; }
+  const d=new Date(), h=d.getHours(), m=String(d.getMinutes()).padStart(2,'0');
+  const ap=h<12?'오전':'오후'; let hh=h%12; if(hh===0)hh=12;
+  return `${ap} ${hh}:${m}`;
+}
+
+/* ---------- 날씨 (Open-Meteo) ---------- */
+let weather = qs.get('weather') || 'clear'; // clear|cloud|rain|snow
+function mapCode(c){
+  if(c===0) return 'clear';
+  if(c<=3||c===45||c===48) return 'cloud';
+  if((c>=71&&c<=77)||c===85||c===86) return 'snow';
+  if((c>=51&&c<=67)||(c>=80&&c<=82)||(c>=95)) return 'rain';
+  return 'cloud';
+}
+function seededWeather(){ // 폴백: 그날 날짜로 고정
+  const d=new Date(); const seed=(d.getFullYear()*372+d.getMonth()*31+d.getDate());
+  const r=(Math.sin(seed)*10000)%1; const x=Math.abs(r);
+  if(x<0.55) return 'clear'; if(x<0.8) return 'cloud'; if(x<0.93) return 'rain'; return 'snow';
+}
+function fetchWeather(){
+  if(qs.has('weather')) return; // 데모 고정
+  const cache=(()=>{try{return JSON.parse(localStorage.getItem('gaman_wx')||'null')}catch(e){return null}})();
+  if(cache && Date.now()-cache.t < 30*60000){ weather=cache.w; applyTimeWeather(); return; }
+  if(!navigator.geolocation){ weather=seededWeather(); applyTimeWeather(); return; }
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const {latitude:la,longitude:lo}=pos.coords;
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la.toFixed(2)}&longitude=${lo.toFixed(2)}&current=weather_code`)
+      .then(r=>r.json()).then(j=>{
+        const code=j.current && j.current.weather_code;
+        weather = (code==null)? seededWeather() : mapCode(code);
+        try{localStorage.setItem('gaman_wx',JSON.stringify({w:weather,t:Date.now()}))}catch(e){}
+        applyTimeWeather();
+      }).catch(()=>{ weather=seededWeather(); applyTimeWeather(); });
+  }, ()=>{ weather=seededWeather(); applyTimeWeather(); }, {timeout:7000, maximumAge:1800000});
+}
+
+/* ---------- 도형 헬퍼 ---------- */
+function el(tag,attrs){ const e=document.createElementNS(SVGNS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); return e; }
+function mis(d,fill,o=0.5){ // 색 어긋남: 밑잉크(어긋난 어두운 겹침) + 채움
+  const g=el('g',{});
+  g.appendChild(el('path',{d,fill:C.char,transform:'translate(2.2 -2.2)',opacity:0.2}));
+  g.appendChild(el('path',{d,fill}));
+  return g;
+}
+function leafNode(x,y,rx,ry,ang,col){ // 잎 = 두 겹 잉크(어긋나게 겹침) + 잎맥 — 도형 합침/리소
+  const g=el('g',{transform:`rotate(${ang} ${x} ${y})`});
+  const d=`M${x-rx} ${y} Q ${x-rx*0.1} ${y-ry} ${x+rx} ${y} Q ${x-rx*0.1} ${y+ry} ${x-rx} ${y} Z`;
+  g.appendChild(el('path',{d,fill:C.char,opacity:.15,transform:'translate(1.5 -1.5)'}));   // 밑잉크
+  g.appendChild(el('path',{d,fill:'#2b6b63'}));                                             // 아래 잉크(어두운 청록)
+  const d2=`M${x-rx+1.6} ${y-1.6} Q ${x-rx*0.1} ${y-ry-1.6} ${x+rx-1} ${y-1.6} Q ${x-rx*0.1} ${y+ry-2} ${x-rx+1.6} ${y-1.6} Z`;
+  g.appendChild(el('path',{d:d2,fill:col}));                                               // 위 잉크(어긋난 겹침)
+  g.appendChild(el('path',{d:`M${x-rx+2} ${y} Q ${x} ${y-1.4} ${x+rx-3} ${y}`,fill:'none',stroke:C.char,'stroke-width':1,opacity:.3}));
+  return g;
+}
+function leafBlade(par,bx,by,len,wid,ang,curl,col){ // 줄기에 붙어 휘는 잎날(겹침·앞뒤 가능)
+  const r=ang*Math.PI/180, dx=Math.cos(r), dy=Math.sin(r), nx=-dy, ny=dx;
+  const tx=bx+dx*len, ty=by+dy*len;
+  const o1x=bx+dx*len*0.45+nx*(wid+curl), o1y=by+dy*len*0.45+ny*(wid+curl);
+  const o2x=bx+dx*len*0.55-nx*(wid*0.55)+nx*curl, o2y=by+dy*len*0.55-ny*(wid*0.55)+ny*curl;
+  const d=`M${bx.toFixed(1)} ${by.toFixed(1)} Q ${o1x.toFixed(1)} ${o1y.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)} Q ${o2x.toFixed(1)} ${o2y.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)} Z`;
+  par.appendChild(el('path',{d,fill:C.char,opacity:.14,transform:'translate(1.3 -1.3)'}));
+  par.appendChild(el('path',{d,fill:col}));
+  const mx=(bx+tx)/2+nx*curl*0.5, my=(by+ty)/2+ny*curl*0.5;
+  par.appendChild(el('path',{d:`M${bx.toFixed(1)} ${by.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`,fill:'none',stroke:C.char,'stroke-width':1,opacity:.3}));
+}
+function rnd(s){ const x=Math.sin(s*99.137)*10000; return x-Math.floor(x); }
+function stemXY(t,by,topY,lean){
+  const y=by+(topY-by)*t;
+  const x=150 + Math.sin(t*2.6+0.3)*8.5*(0.25+t*0.75) + lean*t*t;
+  return [x,y];
+}
+function stemPath(by,topY,lean){ // 밑동 굵고 끝 가는 유기적 줄기(채움)
+  const N=20, cl=[], cr=[], baseHW=4.8, tipHW=1.4, pts=[];
+  for(let i=0;i<=N;i++) pts.push(stemXY(i/N,by,topY,lean));
+  for(let i=0;i<=N;i++){
+    const t=i/N, a=pts[Math.max(0,i-1)], b=pts[Math.min(N,i+1)];
+    let tx=b[0]-a[0], ty=b[1]-a[1]; const L=Math.hypot(tx,ty)||1; tx/=L; ty/=L;
+    const nx=-ty, ny=tx, hw=baseHW*(1-t)+tipHW*t;
+    cl.push([pts[i][0]+nx*hw, pts[i][1]+ny*hw]);
+    cr.push([pts[i][0]-nx*hw, pts[i][1]-ny*hw]);
+  }
+  let d='M'+cl[0][0].toFixed(1)+' '+cl[0][1].toFixed(1);
+  for(let i=1;i<=N;i++) d+=' L'+cl[i][0].toFixed(1)+' '+cl[i][1].toFixed(1);
+  for(let i=N;i>=0;i--) d+=' L'+cr[i][0].toFixed(1)+' '+cr[i][1].toFixed(1);
+  return d+' Z';
+}
+function cloudShape(cx,cy,s,fill){ // 도형 합친 뭉게구름
+  const g=el('g',{});
+  g.appendChild(el('ellipse',{cx:cx+1.2,cy:cy+3*s+1,rx:13*s,ry:6*s,fill:C.char,opacity:.12}));
+  g.appendChild(el('ellipse',{cx:cx,cy:cy+3*s,rx:13*s,ry:6*s,fill}));
+  [[-9,2,7],[-1,-3,9],[8,-1,7]].forEach(b=>g.appendChild(el('circle',{cx:cx+b[0]*s,cy:cy+b[1]*s,r:b[2]*s,fill})));
+  return g;
+}
+
+/* ---------- 레이아웃 상수 ---------- */
+const GLASS={x:54,y:92,width:192,height:250}; // 창 안(하늘)
+const BASE_Y=352; // 흙 높이(줄기 시작)
+
+/* ---------- 씬 구축 ---------- */
+let plantG=null, ffNodes=[];
+function build(){
+  while(scene.firstChild) scene.removeChild(scene.firstChild);
+
+  // defs: 유리 클립
+  const defs=el('defs',{});
+  const cp=el('clipPath',{id:'glass'});
+  cp.appendChild(el('rect',GLASS)); defs.appendChild(cp);
+  const pat=el('pattern',{id:'halftone',width:5,height:5,patternUnits:'userSpaceOnUse',patternTransform:'rotate(12)'});
+  pat.appendChild(el('circle',{cx:1.3,cy:1.3,r:0.85,fill:C.char})); defs.appendChild(pat);
+  scene.appendChild(defs);
+
+  // 벽(종이) 전체
+  scene.appendChild(el('rect',{width:300,height:520,fill:C.paper}));
+
+  // 하늘 레이어 (클립)
+  const sky=el('g',{'clip-path':'url(#glass)',id:'sky'});
+  sky.appendChild(el('rect',Object.assign({id:'skyrect'},GLASS,{fill:SKY.day})));
+  // 유리 — 좌상단 옅은 빛 + 대각 반사 띠 두 줄(모든 상태) + 리소 점묘(그라데이션 없이)
+  const gx=GLASS.x, gy=GLASS.y, gh=GLASS.height;
+  sky.appendChild(el('path',{d:`M${gx+40} ${gy} l 26 0 L${gx+28} ${gy+gh} l -26 0 Z`,fill:'#ffffff',opacity:.06}));   // 반사 띠(은은)
+  sky.appendChild(el('path',{d:`M${gx+84} ${gy} l 10 0 L${gx+56} ${gy+gh} l -10 0 Z`,fill:'#ffffff',opacity:.04}));
+  sky.appendChild(el('g',{id:'skyobj'}));      // 해/달/별/구름
+  sky.appendChild(el('g',{id:'wx'}));          // 비/눈
+  // 창 안쪽 그늘(위·왼쪽) — 두께감
+  sky.appendChild(el('rect',{x:GLASS.x,y:GLASS.y,width:GLASS.width,height:15,fill:C.char,opacity:.09}));
+  sky.appendChild(el('rect',{x:GLASS.x,y:GLASS.y,width:12,height:GLASS.height,fill:C.char,opacity:.07}));
+  scene.appendChild(sky);
+
+  // 창틀(십자+외곽) — 고동색 + 얇게 + 어긋난 잉크 가장자리
+  const win=el('g',{});
+  const fw=6;
+  // 창살 — 비대칭(오른쪽) 유지하되 고르고 또렷하게, 은은한 손맛, 프레임에 맞물림
+  const vx=182;
+  let mv=`M${vx} ${GLASS.y-9}`; for(let i=1;i<=8;i++){ const yy=GLASS.y+GLASS.height*i/8; mv+=` L${(vx+Math.sin(i*1.05)*1.2).toFixed(1)} ${yy.toFixed(1)}`; } mv+=` L${vx} ${GLASS.y+GLASS.height+9}`;
+  win.appendChild(el('path',{d:mv,fill:'none',stroke:C.frame,'stroke-width':6,'stroke-linecap':'butt'}));
+  const myy=GLASS.y+GLASS.height*0.42; let mh=`M${GLASS.x-9} ${myy}`; for(let i=1;i<=8;i++){ const xx=GLASS.x+GLASS.width*i/8; mh+=` L${xx.toFixed(1)} ${(myy+Math.sin(i*0.95)*1.1).toFixed(1)}`; } mh+=` L${GLASS.x+GLASS.width+9} ${myy}`;
+  win.appendChild(el('path',{d:mh,fill:'none',stroke:C.frame,'stroke-width':6,'stroke-linecap':'butt'}));
+  const outer={x:GLASS.x-9,y:GLASS.y-9,width:GLASS.width+18,height:GLASS.height+18,fill:'none'};
+  win.appendChild(el('rect',Object.assign({},outer,{stroke:C.brick,'stroke-width':8,transform:'translate(2.4 -2.4)',opacity:.3})));
+  win.appendChild(el('rect',Object.assign({},outer,{stroke:C.frame,'stroke-width':8})));
+  // 안쪽 리빌(프레임 두께)
+  win.appendChild(el('rect',{x:GLASS.x-1,y:GLASS.y-1,width:GLASS.width+2,height:GLASS.height+2,fill:'none',stroke:'#6f5a43','stroke-width':2.5,opacity:.6}));
+  scene.appendChild(win);
+
+  // 창틀 선반
+  scene.appendChild(mis(`M28 ${GLASS.y+GLASS.height+2} L272 ${GLASS.y+GLASS.height+2} L272 ${GLASS.y+GLASS.height+18} L28 ${GLASS.y+GLASS.height+18} Z`, C.sillTop,.4));
+  scene.appendChild(mis(`M34 ${GLASS.y+GLASS.height+18} L266 ${GLASS.y+GLASS.height+18} L262 ${GLASS.y+GLASS.height+42} L38 ${GLASS.y+GLASS.height+42} Z`, C.sillFront,.4));
+  // 눈이 쌓이는 창틀 레이어(화분 뒤)
+  scene.appendChild(el('g',{id:'sillsnow'}));
+
+  // 화분
+  const pot=el('g',{});
+  const CY=BASE_Y+2;  // 개구부(타원) 중심
+  // 1) 개구부 타원 테두리(겨자) + 어긋남
+  pot.appendChild(el('ellipse',{cx:150,cy:CY,rx:42,ry:10,fill:C.must}));
+  pot.appendChild(el('ellipse',{cx:150,cy:CY,rx:42,ry:10,fill:'none',stroke:C.char,'stroke-width':1.3,opacity:.25,transform:'translate(2 -2)'}));
+  // 2) 흙(개구부 안, 살짝 봉긋) + 알갱이
+  pot.appendChild(el('ellipse',{cx:150,cy:CY-0.5,rx:34,ry:7.4,fill:'#473425'}));
+  pot.appendChild(el('path',{d:`M116 ${CY-0.5} Q150 ${CY-8.5} 184 ${CY-0.5} Q150 ${CY+3} 116 ${CY-0.5} Z`,fill:C.soil}));
+  for(let k=0;k<9;k++) pot.appendChild(el('circle',{cx:124+k*7,cy:CY-3+(rnd(k+3)-0.5)*4,r:1,fill:'#3c2c1b',opacity:.5}));
+  // 3) 몸통 — 윗변이 개구부 타원 앞쪽(아래 곡면)을 따라감 (크게)
+  pot.appendChild(mis(`M107 ${CY+1} Q150 ${CY+11} 193 ${CY+1} L180 ${BASE_Y+56} Q150 ${BASE_Y+60} 120 ${BASE_Y+56} Z`, state.potColor,.5));
+  scene.appendChild(pot);
+
+  // 식물
+  plantG=el('g',{class:'plant',id:'plant'});
+  scene.appendChild(plantG);
+
+  // 손님 레이어
+  scene.appendChild(el('g',{id:'guest'}));
+
+  // 시간/날씨 태그
+  scene.appendChild(el('g',{id:'tag'}));
+
+  drawPlant();
+  applyTimeWeather();
+  drawTag();
+}
+
+function drawPlant(){
+  while(plantG.firstChild) plantG.removeChild(plantG.firstChild);
+  const g=Math.max(0,Math.min(1.15,growth()));
+  // 아주 초기 — 흙 속 씨앗만
+  if(g<0.035){
+    const sx=150, sy=BASE_Y-4;
+    plantG.appendChild(el('ellipse',{cx:sx,cy:sy+5,rx:11,ry:3.5,fill:'#3c2c1b',opacity:.4}));                 // 심은 자리
+    plantG.appendChild(el('ellipse',{cx:sx+1,cy:sy-1,rx:5.6,ry:7.6,fill:C.char,opacity:.2,transform:`rotate(22 ${sx} ${sy})`}));
+    plantG.appendChild(el('ellipse',{cx:sx,cy:sy,rx:5.6,ry:7.6,fill:'#8a5a33',transform:`rotate(22 ${sx} ${sy})`}));
+    plantG.appendChild(el('ellipse',{cx:sx-1.6,cy:sy-2,rx:1.8,ry:2.6,fill:'#a9794c',opacity:.8,transform:`rotate(22 ${sx} ${sy})`}));
+    plantG.appendChild(el('path',{d:`M${sx-3} ${sy+1.5} Q ${sx} ${sy-2.5} ${sx+3} ${sy+1.5}`,fill:'none',stroke:C.char,'stroke-width':1,opacity:.4,transform:`rotate(22 ${sx} ${sy})`}));
+    return;
+  }
+  const by=BASE_Y-2, topY=by-(14+g*115), H=by-topY;
+  const PS=(qs.has('seed')?+qs.get('seed'):(state.plantedAt%9973))||7;
+  const lean=(rnd(PS)-0.5)*26*(0.45+0.55*Math.min(1,g*1.4)); // 휘는 방향 고정, 어릴 땐 덜 휨(생기)
+  // 밑동 굵고 끝 가는 줄기(채움)
+  const sd=stemPath(by,topY,lean);
+  // 잎 — 교대 리듬 깸 + 줄기 가로질러 겹침(앞/뒤) + 아래 잎 처짐 + 크기 제각각
+  const nleaf=Math.round(2+g*4.5);
+  const leaves=[]; let t=0.1+rnd(PS+1)*0.05; let run=0, side=rnd(PS+2)<0.5?-1:1;
+  for(let i=0;i<nleaf && t<0.93;i++){
+    const j=rnd(PS+i*7+3), j2=rnd(PS+i*5+11), j3=rnd(PS+i*3+19), j4=rnd(PS+i*2+5), j5=rnd(PS+i*9+13);
+    const [sx,sy]=stemXY(t,by,topY,lean);
+    if(run>=1 && j2<0.62){ side=-side; run=0; } else run++;    // 가끔 같은 쪽 연속 → 쌍 깨짐
+    let len=(14+(1-t)*17+g*7)*(0.65+j*0.6);
+    if(j4>0.82) len*=1.25; else if(j4<0.14) len*=0.7;          // 가끔 큰 잎/작은 잎
+    let wid=len*(0.25+j3*0.15);
+    if(j5<0.16) wid*=0.44;                                     // 가끔 옆면(edge-on)
+    const base=side>0?-42:-138, spread=side*(j*18);           // 각 일관되게(바깥+위)
+    let droop=(0.25+j3*0.6)*(6+g*14); if(i===0) droop+=20+g*12; // 제일 아래 잎 처짐
+    const ang=base+spread+(side>0?droop:-droop);
+    const curl=(j3-0.5)*len*0.5;
+    const back=(j4>0.34 && j4<0.58);                           // 일부 줄기 뒤
+    const bx=sx-(back?0:side*2.6);                             // 앞 잎은 줄기를 가로질러 겹침
+    leaves.push({bx,by:sy,len,wid,ang,curl,back});
+    t+=0.07+j*0.17;                                            // 간격 크게 들쭉날쭉
+  }
+  leaves.forEach(L=>{ if(L.back) leafBlade(plantG,L.bx,L.by,L.len,L.wid,L.ang,L.curl,'#3d6b5e'); }); // 뒤 잎(어둡게)
+  plantG.appendChild(el('path',{d:sd,fill:'#74a492',transform:'translate(2 -2)',opacity:.75}));       // 두 번째 잉크(어긋남)
+  plantG.appendChild(el('path',{d:sd,fill:C.teal}));                                                 // 줄기
+  leaves.forEach(L=>{ if(!L.back) leafBlade(plantG,L.bx,L.by,L.len,L.wid,L.ang,L.curl,C.teal); });   // 앞 잎(가로지름)
+  // 꽃/봉오리
+  if(g>0.55){
+    const open=Math.min(1,(g-0.55)/0.4);
+    const [fx,fy]=stemXY(1,by,topY,lean);
+    if(open<0.5){
+      // 봉오리 — 초록 꽃받침 컵 + 둥근 꽃봉오리(겹친 도형)
+      plantG.appendChild(el('path',{d:`M${fx-5} ${fy+2} Q${fx} ${fy+8} ${fx+5} ${fy+2} Q${fx+3} ${fy-4} ${fx} ${fy-3} Q${fx-3} ${fy-4} ${fx-5} ${fy+2} Z`,fill:C.teal}));
+      plantG.appendChild(el('ellipse',{cx:fx+0.9,cy:fy-5,rx:6,ry:8,fill:C.char,opacity:.13}));
+      plantG.appendChild(el('ellipse',{cx:fx-1.4,cy:fy-4,rx:5.4,ry:7.6,fill:'#b24a34'}));
+      plantG.appendChild(el('ellipse',{cx:fx+1,cy:fy-5.5,rx:5,ry:7.4,fill:C.brick}));
+      plantG.appendChild(el('path',{d:`M${fx+1} ${fy-12} Q${fx-1.5} ${fy-6} ${fx+1} ${fy-1}`,fill:'none',stroke:'#8f3b29','stroke-width':1,opacity:.5}));
+    } else {
+      drawBloom(plantG,fx,fy,open);
+    }
+  }
+}
+
+/* ---------- 꽃 (데이지 / 리소 / 커스텀) ---------- */
+function drawBloom(par,fx,fy,open){
+  const f=qs.get('flower')||state.flower||'daisy';
+  if(f==='custom' && state.customF && state.customF.length){ drawCustomBloom(par,fx,fy,open); return; }
+  if(f==='riso'){
+    const np=5, baseA=-Math.PI/2;
+    for(let k=0;k<np;k++){
+      const j=rnd(k+5), j2=rnd(k+17);
+      const a=baseA+k*(Math.PI*2/np)+(j-0.5)*0.55;
+      const pr=(4+j*3)*open, px=fx+Math.cos(a)*pr, py=fy+Math.sin(a)*pr;
+      const L=(11+j*5)*open, W=6+j2*3, rot=a*180/Math.PI+(j2-0.5)*26;
+      const pd=`M${px-L} ${py} Q ${px-L*0.1} ${py-W} ${px+L} ${py} Q ${px-L*0.1} ${py+W} ${px-L} ${py} Z`;
+      par.appendChild(el('path',{d:pd,fill:C.char,opacity:.13,transform:`rotate(${rot} ${px} ${py}) translate(1.4 -1.4)`}));
+      par.appendChild(el('path',{d:pd,fill:(k%2?'#b5533b':'#a9593f'),transform:`rotate(${rot} ${px} ${py})`}));
+    }
+    par.appendChild(el('circle',{cx:fx,cy:fy,r:5.4,fill:'#cf9a3c'}));
+    par.appendChild(el('circle',{cx:fx-1.3,cy:fy-1.3,r:2.4,fill:'#e4c162'}));
+    return;
+  }
+  // daisy — 꽃잎 두 색 어긋나게 겹침(리소) + 불규칙 중앙
+  const np=6;
+  for(let k=0;k<np;k++){
+    const j=rnd(k+5), a=k*(Math.PI*2/np)+(j-0.5)*0.42, pr=(9+j*3.5)*open;
+    const px=fx+Math.cos(a)*pr, py=fy+Math.sin(a)*pr, rot=a*57+(j-0.5)*24, rx=7+j*3, ry=5+j*2;
+    par.appendChild(el('ellipse',{cx:px+1.2,cy:py-1.2,rx,ry,fill:C.char,opacity:.13,transform:`rotate(${rot} ${px} ${py})`}));     // 밑잉크
+    par.appendChild(el('ellipse',{cx:px-1.3,cy:py+1.3,rx,ry,fill:'#d08466',opacity:.85,transform:`rotate(${rot} ${px} ${py})`}));  // 두 번째 잉크(어긋나 삐져나옴)
+    par.appendChild(el('ellipse',{cx:px,cy:py,rx,ry,fill:C.brick,transform:`rotate(${rot} ${px} ${py})`}));                          // 메인
+  }
+  par.appendChild(el('circle',{cx:fx,cy:fy,r:7,fill:C.must}));
+  par.appendChild(el('circle',{cx:fx+1,cy:fy-1,r:7,fill:'none',stroke:'#b2831f','stroke-width':1.3,opacity:.45}));
+  for(let k=0;k<7;k++){ const a=rnd(k+3)*6.28, rr=rnd(k+8)*4.2; par.appendChild(el('circle',{cx:fx+Math.cos(a)*rr,cy:fy+Math.sin(a)*rr,r:0.9,fill:'#a9741b',opacity:.5})); }
+}
+function drawCustomBloom(par,fx,fy,open){
+  const S=20*(0.4+0.6*open);   // 그린 꽃 반경(정규화 -1..1 → S px)
+  for(const st of state.customF){
+    if(!st.pts||st.pts.length<1) continue;
+    let d='M'+(fx+st.pts[0][0]*S).toFixed(1)+' '+(fy+st.pts[0][1]*S).toFixed(1);
+    for(let i=1;i<st.pts.length;i++) d+=' L'+(fx+st.pts[i][0]*S).toFixed(1)+' '+(fy+st.pts[i][1]*S).toFixed(1);
+    if(st.pts.length===1) d+=' L'+(fx+st.pts[0][0]*S+0.1).toFixed(1)+' '+(fy+st.pts[0][1]*S).toFixed(1);
+    par.appendChild(el('path',{d,fill:'none',stroke:st.col,'stroke-width':Math.max(1.2,(st.sz||0.12)*S),'stroke-linecap':'round','stroke-linejoin':'round'}));
+  }
+}
+
+function applyTimeWeather(){
+  const tod=timeOfDay();
+  const sr=document.getElementById('skyrect');
+  const obj=document.getElementById('skyobj');
+  const wx=document.getElementById('wx');
+  if(!sr) return;
+  const bad=(weather==='rain'||weather==='snow'||weather==='cloud');
+  const skyCol = tod==='night' ? SKY.night : (bad ? SKY.over : SKY[tod]);
+  sr.setAttribute('fill', skyCol);
+  while(obj.firstChild) obj.removeChild(obj.firstChild);
+  while(wx.firstChild) wx.removeChild(wx.firstChild);
+
+  // 해 / 달 / 별 — 악천후엔 해 숨김
+  if(tod==='day'||tod==='eve'){
+    if(!bad){
+      const sx=208, sy=tod==='eve'?150:116;
+      for(let k=0;k<7;k++){ const a=k*(Math.PI*2/7)+rnd(k+2)*0.14, in0=20, out=26+rnd(k+9)*5; // 두껍고 짧은 광선
+        obj.appendChild(el('line',{x1:sx+Math.cos(a)*in0,y1:sy+Math.sin(a)*in0,x2:sx+Math.cos(a)*out,y2:sy+Math.sin(a)*out,stroke:C.must,'stroke-width':(3.6+rnd(k+3)*1.6),'stroke-linecap':'round'})); }
+      obj.appendChild(el('circle',{cx:sx+2.4,cy:sy-2.4,r:17,fill:C.char,opacity:.16}));               // 밑잉크
+      obj.appendChild(el('circle',{cx:sx-2.2,cy:sy+2.2,r:17,fill:'#e8bd52',opacity:.95}));            // 두 번째 잉크(어긋나 삐져나옴)
+      obj.appendChild(el('circle',{cx:sx,cy:sy,r:17,fill:C.must}));                                   // 메인
+      obj.appendChild(el('circle',{cx:sx,cy:sy,r:17,fill:'url(#halftone)',opacity:.16}));             // 점묘 질감
+    }
+  } else {
+    obj.appendChild(el('circle',{cx:208,cy:134,r:17,fill:C.must}));
+    obj.appendChild(el('circle',{cx:214,cy:129,r:17,fill:SKY.night}));
+    if(!bad) [[80,118],[120,150],[96,180],[176,116],[150,138]].forEach(p=>obj.appendChild(el('circle',{cx:p[0],cy:p[1],r:1.6,fill:C.must})));
+  }
+
+  // 구름 (흐림·비·눈일 때 몇 개 흘러감)
+  const cloudN = weather==='cloud'?3 : (weather==='rain'||weather==='snow')?2 : (tod==='day'?1:0);
+  const cc = tod==='night'?SKY.cloudnight:SKY.cloudday;
+  for(let i=0;i<cloudN;i++){
+    const cy=GLASS.y+24+i*34+ (i%2)*8;
+    const dur=38+i*10, delay=-i*12;
+    const cg=el('g',{class:'cloud',style:`animation-duration:${dur}s;animation-delay:${delay}s`});
+    const puff=`M0 10 a12 12 0 0 1 22 -3 a14 14 0 0 1 26 3 a10 10 0 0 1 -4 18 h-40 a10 10 0 0 1 -4 -18 Z`;
+    const cp=el('path',{d:puff,fill:cc,transform:`translate(0 ${cy}) scale(${0.8+i*0.15})`});
+    cg.appendChild(cp);
+    obj.appendChild(cg);
+  }
+
+  // 비 / 눈 (움직임은 rAF에서) — 촘촘하게
+  wx.dataset.kind=weather;
+  if(weather==='rain'){
+    for(let i=0;i<64;i++){ const near=Math.random()<0.5;
+      wx.appendChild(el('line',{x1:0,y1:0,x2:-5,y2:16,stroke:C.rain,'stroke-width':near?(2+Math.random()*1):(0.9+Math.random()*0.5),opacity:near?(0.6+Math.random()*0.3):(0.3+Math.random()*0.2)})); }
+    // 유리에 맺힌 물방울(정적)
+    for(let k=0;k<8;k++){ const dx=GLASS.x+14+rnd(k*2+2)*(GLASS.width-28), dy=GLASS.y+24+rnd(k*3+8)*(GLASS.height-50);
+      obj.appendChild(el('path',{d:`M${dx} ${dy} q3.2 4 0 7.5 q-3.2 -3.5 0 -7.5 Z`,fill:C.rain,opacity:.33})); }
+  } else if(weather==='snow'){
+    for(let i=0;i<46;i++){ const near=Math.random()<0.45; const r=near?(3.5+Math.random()*2.5):(1.4+Math.random()*1.5);
+      wx.appendChild(el('circle',{cx:0,cy:0,r,fill:'#f7f1e2',opacity:near?(0.9+Math.random()*0.1):(0.45+Math.random()*0.25)})); }
+  }
+  // 창틀에 쌓인 눈
+  const ss=document.getElementById('sillsnow');
+  if(ss){ while(ss.firstChild) ss.removeChild(ss.firstChild);
+    if(weather==='snow'){ const y=GLASS.y+GLASS.height; // 창틀 전체 덮는 두툼한 눈담요
+      ss.appendChild(el('path',{d:`M24 ${y+7} Q55 ${y-1} 88 ${y+4} Q120 ${y-2} 152 ${y+3} Q186 ${y-2} 220 ${y+4} Q250 ${y} 276 ${y+7} L276 ${y+16} L24 ${y+16} Z`,fill:'#f7f1e2'}));
+      ss.appendChild(el('path',{d:`M24 ${y+7} Q55 ${y-1} 88 ${y+4} Q120 ${y-2} 152 ${y+3} Q186 ${y-2} 220 ${y+4} Q250 ${y} 276 ${y+7}`,fill:'none',stroke:'#dcd3bd','stroke-width':1.2,opacity:.45}));
+    }
+  }
+  seedParticles();
+  drawGuest();
+}
+
+/* ---------- 비/눈 파티클 ---------- */
+let parts=[];
+function seedParticles(){
+  parts=[];
+  const wx=document.getElementById('wx'); if(!wx) return;
+  const kind=wx.dataset.kind;
+  const nodes=wx.childNodes;
+  for(let i=0;i<nodes.length;i++){
+    parts.push({node:nodes[i], x:GLASS.x+Math.random()*GLASS.width, y:GLASS.y+Math.random()*GLASS.height,
+      sp:(kind==='snow'?0.4:2.2)+Math.random()*(kind==='snow'?0.55:1.8), ph:Math.random()*6, len:13+Math.random()*9, drift:0.5+Math.random()*0.9});
+  }
+}
+function tickParticles(){
+  const wx=document.getElementById('wx'); if(!wx) return;
+  const kind=wx.dataset.kind;
+  for(const p of parts){
+    p.y+=p.sp;
+    if(kind==='snow'){ p.ph+=0.03; const nx=p.x+Math.sin(p.ph)*(p.drift||0.6);
+      if(p.y>GLASS.y+GLASS.height){ p.y=GLASS.y-4; p.x=GLASS.x+Math.random()*GLASS.width; }
+      p.node.setAttribute('cx',nx); p.node.setAttribute('cy',p.y);
+    } else {
+      if(p.y>GLASS.y+GLASS.height){ p.y=GLASS.y-6; p.x=GLASS.x+Math.random()*GLASS.width; }
+      p.node.setAttribute('x1',p.x); p.node.setAttribute('y1',p.y);
+      p.node.setAttribute('x2',p.x-4); p.node.setAttribute('y2',p.y+(p.len||12));
+    }
+  }
+}
+
+/* ---------- 손님 ---------- */
+function drawGuest(){
+  const guest=document.getElementById('guest'); if(!guest) return;
+  while(guest.firstChild) guest.removeChild(guest.firstChild);
+  ffNodes=[];
+  const tod=timeOfDay(), g=growth();
+  if(tod==='night'){
+    [[108,230],[196,180]].forEach((p,i)=>{
+      const fg=el('g',{class:'ff',style:`animation-duration:${5+i*2}s;animation-delay:${-i*2}s`,transform:`translate(${p[0]} ${p[1]})`});
+      fg.appendChild(el('circle',{cx:0,cy:0,r:9,fill:C.must,opacity:.18}));
+      fg.appendChild(el('circle',{cx:0,cy:0,r:3,fill:C.must}));
+      guest.appendChild(fg);
+    });
+  } else {
+    // 손님은 드물게 — 2시간 구간 시드로 안정적으로 결정
+    const seed=Math.floor(Date.now()/(2*3600000));
+    const r=rnd(seed+1);
+    if(weather==='rain'||weather==='snow') return; // 비·눈엔 안 나옴
+    if(r<0.33 && g>0.2){
+      const by=BASE_Y-2, topY=by-(14+g*115), lean=7*Math.sin(g*2.1);
+      const pt=stemXY(0.52,by,topY,lean);
+      guest.appendChild(ladybug(pt[0]+15, pt[1]));
+    } else if(r<0.55){
+      guest.appendChild(bird(72, GLASS.y+GLASS.height+2));
+    }
+  }
+}
+function ladybug(x,y){
+  const g=el('g',{transform:`translate(${x} ${y})`});
+  g.appendChild(el('ellipse',{cx:0,cy:0,rx:9,ry:7,fill:C.brick}));
+  g.appendChild(el('circle',{cx:0,cy:-5,r:4.5,fill:C.char}));
+  g.appendChild(el('line',{x1:-9,y1:0,x2:9,y2:0,stroke:C.char,'stroke-width':1.3}));
+  [[-4,2],[4,2],[0,4]].forEach(p=>g.appendChild(el('circle',{cx:p[0],cy:p[1],r:1.6,fill:C.char})));
+  return g;
+}
+function bird(x,y){
+  const g=el('g',{transform:`translate(${x} ${y})`});
+  g.appendChild(el('ellipse',{cx:0,cy:0,rx:13,ry:8,fill:C.char}));
+  g.appendChild(el('circle',{cx:10,cy:-6,r:6.5,fill:C.char}));
+  g.appendChild(el('ellipse',{cx:-2,cy:1,rx:8,ry:5,fill:C.must}));
+  g.appendChild(el('path',{d:'M15 -7 L22 -5 L15 -3 Z',fill:C.brick}));
+  g.appendChild(el('circle',{cx:12,cy:-7,r:1.4,fill:C.paper}));
+  g.appendChild(el('line',{x1:-4,y1:8,x2:-4,y2:13,stroke:C.char,'stroke-width':1.4}));
+  g.appendChild(el('line',{x1:2,y1:8,x2:2,y2:13,stroke:C.char,'stroke-width':1.4}));
+  return g;
+}
+
+/* ---------- 시간/날씨 태그 ---------- */
+function drawTag(){
+  const tag=document.getElementById('tag'); if(!tag) return;
+  while(tag.firstChild) tag.removeChild(tag.firstChild);
+  const tod=timeOfDay();
+  const g=el('g',{transform:'translate(26 34)'});
+  g.appendChild(el('rect',{x:-12,y:-16,width:150,height:32,rx:10,fill:C.paper,stroke:C.char,'stroke-width':1.4,opacity:.92}));
+  const t=el('text',{x:2,y:5,'font-family':'inherit','font-size':15,'font-weight':800,fill:C.char});
+  t.textContent = (state.name?state.name+' · ':'') + clockText();
+  g.appendChild(t);
+  // 날씨 아이콘 — 구름은 뭉게구름(도형 합침)
+  const ig=el('g',{transform:'translate(124 -1)'});
+  const cl='#c2cccb';
+  if(weather==='rain'){ ig.appendChild(cloudShape(0,-3,0.62,cl));
+    [[-6,4],[0,5],[6,4]].forEach(o=>ig.appendChild(el('line',{x1:o[0],y1:o[1],x2:o[0]-2.5,y2:o[1]+7,stroke:C.rain,'stroke-width':1.8,'stroke-linecap':'round'})));
+  } else if(weather==='snow'){ ig.appendChild(cloudShape(0,-3,0.62,cl));
+    [[-6,5.5],[0,7],[6,5.5]].forEach(o=>ig.appendChild(el('circle',{cx:o[0],cy:o[1],r:1.7,fill:C.blue})));
+  } else if(weather==='cloud'){ ig.appendChild(cloudShape(0,0,0.68,cl));
+  } else if(tod==='night'){ ig.appendChild(el('circle',{cx:0,cy:0,r:6,fill:C.must})); ig.appendChild(el('circle',{cx:3,cy:-2,r:6,fill:C.paper}));
+  } else { ig.appendChild(el('circle',{cx:0,cy:0,r:6,fill:C.must}));
+    for(let k=0;k<8;k++){const a=k*Math.PI/4;ig.appendChild(el('line',{x1:Math.cos(a)*8,y1:Math.sin(a)*8,x2:Math.cos(a)*11,y2:Math.sin(a)*11,stroke:C.must,'stroke-width':1.6,'stroke-linecap':'round'}));}
+  }
+  g.appendChild(ig);
+  tag.appendChild(g);
+}
+
+/* ---------- 생성형 음악 ---------- */
+let AC=null, master=null, musicTimer=null, playing=false;
+const SCALE=[0,3,5,7,10,12,15]; // 단5음계 (차분)
+function baseFreq(){ return timeOfDay()==='night'?174.6:220.0; } // 밤엔 좀 낮게
+function initAudio(){
+  if(AC) return;
+  AC=new (window.AudioContext||window.webkitAudioContext)();
+  const lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2000; lp.Q.value=0.3; // 따뜻하게
+  lp.connect(AC.destination);
+  master=AC.createGain(); master.gain.value=0.0; master.connect(lp);
+  // 부드러운 리버브(노이즈 임펄스)
+  const conv=AC.createConvolver();
+  const len=Math.floor(AC.sampleRate*2.6), buf=AC.createBuffer(2,len,AC.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.0);}
+  conv.buffer=buf; const wet=AC.createGain(); wet.gain.value=0.4;
+  conv.connect(wet); wet.connect(lp); master.conv=conv;
+}
+function voice(){ // 따뜻한 배음 합성(피아노/종 느낌, 기계음 X)
+  if(!AC) return;
+  const now=AC.currentTime;
+  const semi=SCALE[Math.floor(Math.random()*SCALE.length)] + (Math.random()<0.25?12:0);
+  const f=baseFreq()*Math.pow(2,semi/12);
+  const g=AC.createGain(); g.gain.value=1; g.connect(master); g.connect(master.conv);
+  const peak=0.085+Math.random()*0.045;
+  [1,0.55,0.3,0.16,0.08].forEach((a,i)=>{
+    const h=i+1;
+    const o=AC.createOscillator(); o.type='sine'; o.frequency.value=f*h*(1+0.0007*h*h); // 살짝 비화성
+    const hg=AC.createGain(); hg.gain.value=0; o.connect(hg); hg.connect(g);
+    const dec=Math.max(0.5,3.4-i*0.5+Math.random()*0.8);   // 높은 배음 빨리 사라짐 → 부드럽게
+    hg.gain.setValueAtTime(0,now);
+    hg.gain.linearRampToValueAtTime(peak*a,now+0.012+i*0.006); // 피아노식 빠른 어택
+    hg.gain.exponentialRampToValueAtTime(0.0001,now+dec);
+    o.start(now); o.stop(now+dec+0.2);
+  });
+}
+function scheduleMusic(){
+  if(!playing) return;
+  voice();
+  const gap=(timeOfDay()==='night'?2600:1700)+Math.random()*2200;
+  musicTimer=setTimeout(scheduleMusic, gap);
+}
+function setMuted(m){
+  state.muted=m; save(state); drawMuteIcon();
+  if(m){ playing=false; if(musicTimer)clearTimeout(musicTimer); if(master)master.gain.linearRampToValueAtTime(0,(AC?AC.currentTime:0)+0.4); }
+  else { initAudio(); if(AC.state==='suspended')AC.resume(); playing=true; master.gain.linearRampToValueAtTime(0.9,AC.currentTime+0.6); scheduleMusic(); }
+}
+function drawMuteIcon(){
+  const i=document.getElementById('mute-ico');
+  if(state.muted){ i.innerHTML='<path d="M5 9v6h4l5 4V5L9 9H5z"/><path d="M19 9l-4 6M15 9l4 6"/>'; }
+  else { i.innerHTML='<path d="M5 9v6h4l5 4V5L9 9H5z"/><path d="M17 8a5 5 0 0 1 0 8"/><path d="M19.5 5.5a9 9 0 0 1 0 13"/>'; }
+}
+
+/* ---------- 상호작용 ---------- */
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'),1800); }
+scene.addEventListener('pointerdown',e=>{
+  // 식물 근처 톡 → 흔들
+  plantG.classList.remove('poke'); void plantG.offsetWidth; plantG.classList.add('poke');
+});
+document.getElementById('mute').addEventListener('click',e=>{ e.stopPropagation(); setMuted(!state.muted); });
+document.getElementById('water').addEventListener('click',e=>{ e.stopPropagation();
+  state.watered=(state.watered||0)+1; save(state);
+  plantG.classList.remove('poke'); void plantG.offsetWidth; plantG.classList.add('poke');
+  toast('물 줬어요 🌱 (안 줘도 자라요)');
+});
+document.getElementById('info').addEventListener('click',e=>{ e.stopPropagation();
+  const days=Math.floor((Date.now()-state.plantedAt)/DAY);
+  toast(`${state.name||'이 아이'} · 함께한 지 ${days}일`);
+});
+// 이름 짓기
+const dlg=document.getElementById('namedlg');
+document.getElementById('tag')&&0;
+scene.addEventListener('dblclick',()=>openName());
+function openName(){ dlg.classList.add('on'); const inp=document.getElementById('nameinput'); inp.value=state.name||''; setTimeout(()=>inp.focus(),50); }
+document.getElementById('namego').addEventListener('click',()=>{
+  const v=document.getElementById('nameinput').value.trim();
+  state.name=v; save(state); dlg.classList.remove('on'); drawTag(); if(v)toast(`'${v}' 반가워요`);
+});
+dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.classList.remove('on'); });
+
+/* ---------- 꽃 선택 메뉴 ---------- */
+const fdlg=document.getElementById('flowerdlg');
+function miniBloom(svgId){
+  const sv=document.getElementById(svgId); if(!sv)return;
+  while(sv.firstChild) sv.removeChild(sv.firstChild);
+  sv.appendChild(el('rect',{x:28.5,y:33,width:3,height:23,rx:1.5,fill:C.teal}));
+  drawBloom(sv,30,28,1);
+}
+function renderPreviews(){ const sav=state.flower;
+  state.flower='daisy'; miniBloom('pv-daisy');
+  state.flower='riso';  miniBloom('pv-riso');
+  state.flower=sav; }
+function markFopt(){ document.querySelectorAll('.fopt').forEach(o=>o.classList.toggle('on',o.dataset.f===state.flower)); }
+function showFoptPane(){ document.getElementById('flowercard').style.display=''; document.getElementById('drawcard').style.display='none'; }
+function openFlower(){ fdlg.classList.add('on'); showFoptPane(); renderPreviews(); markFopt(); }
+function finishSetup(){ if(!state.setup){ state.setup=true; save(state); } }
+document.querySelectorAll('.fopt').forEach(o=>o.addEventListener('click',()=>{
+  const f=o.dataset.f;
+  if(f==='custom'){ openDraw(); return; }
+  const firstTime=!state.setup;
+  state.flower=f; save(state); markFopt(); drawPlant();
+  fdlg.classList.remove('on'); finishSetup(); if(firstTime&&!state.name) setTimeout(openName,200);
+}));
+fdlg.addEventListener('click',e=>{ if(e.target===fdlg){ fdlg.classList.remove('on'); finishSetup(); } });
+document.getElementById('flowerbtn').addEventListener('click',e=>{ e.stopPropagation(); openFlower(); });
+
+/* 커스텀 꽃 그리기 */
+let fstrokes=[], fcur=null, fdrawing=false, fcol="#c0553c", fsz=6, fctx=null, fdpr=1;
+function openDraw(){ document.getElementById('flowercard').style.display='none';
+  document.getElementById('drawcard').style.display=''; buildPal(); setTimeout(initFCanvas,30); }
+function buildPal(){ const pal=document.getElementById('fpal'); pal.innerHTML=''; fcol="#c0553c";
+  [['#c0553c'],['#d6a13a'],['#2f7a72'],['#33302b']].forEach((c,i)=>{ const s=document.createElement('div');
+    s.className='fsw'+(i===0?' on':''); s.style.background=c[0];
+    s.onclick=()=>{ document.querySelectorAll('.fsw').forEach(x=>x.classList.remove('on')); s.classList.add('on'); fcol=c[0]; };
+    pal.appendChild(s); }); }
+function fpos(e,cv){ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*fdpr,y:(e.clientY-r.top)*fdpr}; }
+function fguide(cv){ const w=cv.width,h=cv.height,cx=w/2,cy=h*0.44,R=Math.min(w,h)*0.33;
+  fctx.save(); fctx.strokeStyle='rgba(120,105,78,.3)'; fctx.setLineDash([6*fdpr,6*fdpr]); fctx.lineWidth=1.3*fdpr;
+  fctx.beginPath(); fctx.arc(cx,cy,R,0,Math.PI*2); fctx.stroke();
+  fctx.setLineDash([]); fctx.strokeStyle='rgba(47,122,114,.6)'; fctx.lineWidth=5*fdpr; fctx.lineCap='round';
+  fctx.beginPath(); fctx.moveTo(cx,h*0.95); fctx.lineTo(cx,cy+R*0.72); fctx.stroke(); fctx.restore(); }
+function fredraw(){ const cv=document.getElementById('fcanvas'); fctx.clearRect(0,0,cv.width,cv.height); fguide(cv);
+  for(const s of fstrokes){ if(!s.pts.length)continue; fctx.save(); fctx.strokeStyle=s.col; fctx.lineWidth=s.sz*fdpr; fctx.lineCap='round'; fctx.lineJoin='round';
+    fctx.beginPath(); fctx.moveTo(s.pts[0].x,s.pts[0].y); for(let i=1;i<s.pts.length;i++)fctx.lineTo(s.pts[i].x,s.pts[i].y);
+    if(s.pts.length===1)fctx.lineTo(s.pts[0].x+0.1,s.pts[0].y); fctx.stroke(); fctx.restore(); } }
+function initFCanvas(){ const cv=document.getElementById('fcanvas'); fctx=cv.getContext('2d');
+  const r=cv.getBoundingClientRect(); fdpr=Math.min(window.devicePixelRatio||1,2.5);
+  cv.width=Math.round(r.width*fdpr); cv.height=Math.round(r.height*fdpr); fstrokes=[]; fredraw();
+  cv.onpointerdown=e=>{ e.preventDefault(); fdrawing=true; fcur={col:fcol,sz:fsz,pts:[fpos(e,cv)]}; fstrokes.push(fcur); fredraw(); };
+  cv.onpointermove=e=>{ if(!fdrawing)return; e.preventDefault(); fcur.pts.push(fpos(e,cv)); fredraw(); };
+  window.addEventListener('pointerup',()=>{ fdrawing=false; }); }
+document.getElementById('fdraw-clear').addEventListener('click',()=>{ fstrokes=[]; fredraw(); });
+document.getElementById('fdraw-save').addEventListener('click',()=>{
+  const cv=document.getElementById('fcanvas'),cx=cv.width/2,cy=cv.height*0.44,R=Math.min(cv.width,cv.height)*0.33;
+  const out=fstrokes.filter(s=>s.pts.length).map(s=>({ col:s.col, sz:(s.sz*fdpr)/R,
+    pts:s.pts.map(p=>[(p.x-cx)/R,(p.y-cy)/R]) }));
+  const firstTime=!state.setup;
+  state.customF=out.length?out:null; state.flower=out.length?'custom':state.flower; save(state); markFopt(); drawPlant();
+  fdlg.classList.remove('on'); finishSetup(); if(firstTime&&!state.name) setTimeout(openName,200);
+});
+
+/* ---------- 루프 ---------- */
+function loop(){ tickParticles(); requestAnimationFrame(loop); }
+function slowTick(){ drawPlant(); applyTimeWeather(); drawTag(); } // 1분마다 성장/시간 갱신
+
+/* ---------- 시작 ---------- */
+build();
+drawMuteIcon();
+fetchWeather();
+requestAnimationFrame(loop);
+setInterval(slowTick, 60000);
+// 첫 방문 — 꽃 고르기 → 이름
+if(!state.setup && !qs.has('g')) setTimeout(()=>{ if(!state.setup) openFlower(); }, 1400);
+</script>
+</body>
+</html>
