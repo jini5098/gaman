@@ -52,10 +52,19 @@ svg{display:block;width:100%;height:100%}
 .card h3{font-size:16px;margin-bottom:4px}
 .card p{font-size:12.5px;color:var(--sub);margin-bottom:14px;line-height:1.5}
 .card input{width:100%;font-size:16px;padding:11px 13px;border:1.5px solid #d9c9a4;border-radius:11px;
-  background:#f7efd d;background:#f7efdd;font-family:inherit;font-weight:700;color:var(--char);outline:none}
+  background:#f7efdd;font-family:inherit;font-weight:700;color:var(--char);outline:none}
 .card input:focus{border-color:#2f7a72}
 .card .go{margin-top:12px;background:#2f7a72;color:#fff;text-align:center;padding:12px;border-radius:11px;font-weight:800;cursor:pointer}
 .card .go2{background:#efe6d1;color:#33302b;text-align:center;padding:12px 16px;border-radius:11px;font-weight:800;cursor:pointer;flex:0 0 auto}
+.potpal{display:flex;gap:10px;margin:10px 0 4px;align-items:center}
+.potsw{width:28px;height:28px;border-radius:50%;border:2px solid rgba(54,48,42,.16);cursor:pointer;transition:transform .15s}
+.potsw.on{box-shadow:0 0 0 2.5px var(--paper),0 0 0 4.5px #2f7a72;transform:scale(1.06)}
+.statrow{display:flex;justify-content:space-between;font-size:12.5px;color:#5c5344;padding:6px 0;border-bottom:1px dashed #dfd1b2}
+.statrow b{color:var(--char)}
+.progbar{height:7px;background:#e4d7b7;border-radius:999px;overflow:hidden;margin:8px 0 12px}
+.progfill{height:100%;background:#2f7a72;border-radius:999px;transition:width .35s}
+@keyframes wdrop{0%{opacity:0;transform:translateY(-26px) scale(.7)}30%{opacity:.95}100%{opacity:0;transform:translateY(14px) scale(1.05)}}
+.wdrop{animation:wdrop .75s ease-in forwards}
 .fopts{display:flex;gap:9px;margin-top:4px}
 .fopt{flex:1;background:#f7efdd;border:1.5px solid #e2d4b4;border-radius:14px;padding:9px 5px 7px;text-align:center;cursor:pointer}
 .fopt.on{border-color:#2f7a72;box-shadow:0 0 0 2px #2f7a72 inset}
@@ -114,9 +123,27 @@ svg{display:block;width:100%;height:100%}
       <canvas id="fcanvas" width="540" height="440"></canvas>
       <div class="fpal" id="fpal"></div>
       <div style="display:flex;gap:8px;margin-top:10px">
+        <div class="go2" id="fdraw-undo">↩</div>
         <div class="go2" id="fdraw-clear">지우기</div>
-        <div class="go" id="fdraw-save" style="flex:1">이 꽃으로</div>
+        <div class="go" id="fdraw-save" style="flex:1;margin-top:0">이 꽃으로</div>
       </div>
+    </div>
+  </div>
+
+  <div class="namedlg" id="infodlg">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+        <h3 id="info-title" style="margin-bottom:0">가만</h3>
+        <button id="info-rename" style="border:1px solid #d9c9a4;background:#f7efdd;color:var(--char);font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:8px;cursor:pointer;font-family:inherit">이름 바꾸기</button>
+      </div>
+      <p id="info-sub" style="margin-bottom:8px">창가에서 조용히 자라고 있어요.</p>
+      <div class="progbar"><div class="progfill" id="info-prog" style="width:0%"></div></div>
+      <div class="statrow"><span>함께한 날</span><b id="info-days">0일</b></div>
+      <div class="statrow"><span>물 준 횟수</span><b id="info-water">0번</b></div>
+      <div class="statrow"><span>창밖 날씨</span><b id="info-wx">맑음</b></div>
+      <div style="margin-top:12px;font-size:12px;color:var(--sub);font-weight:700">화분 색</div>
+      <div class="potpal" id="potpal"></div>
+      <div class="go" id="infoclose">닫기</div>
     </div>
   </div>
 </div>
@@ -331,11 +358,16 @@ function build(){
   plantG=el('g',{class:'plant',id:'plant'});
   scene.appendChild(plantG);
 
+  // 물방울 효과 레이어
+  scene.appendChild(el('g',{id:'waterfx'}));
+
   // 손님 레이어
   scene.appendChild(el('g',{id:'guest'}));
 
   // 시간/날씨 태그
-  scene.appendChild(el('g',{id:'tag'}));
+  const tagG=el('g',{id:'tag',style:'cursor:pointer'});
+  tagG.addEventListener('click',e=>{ e.stopPropagation(); openName(); });
+  scene.appendChild(tagG);
 
   drawPlant();
   applyTimeWeather();
@@ -591,12 +623,17 @@ function drawTag(){
   while(tag.firstChild) tag.removeChild(tag.firstChild);
   const tod=timeOfDay();
   const g=el('g',{transform:'translate(26 34)'});
-  g.appendChild(el('rect',{x:-12,y:-16,width:150,height:32,rx:10,fill:C.paper,stroke:C.char,'stroke-width':1.4,opacity:.92}));
+  const bg=el('rect',{x:-12,y:-16,width:150,height:32,rx:10,fill:C.paper,stroke:C.char,'stroke-width':1.4,opacity:.92});
+  g.appendChild(bg);
   const t=el('text',{x:2,y:5,'font-family':'inherit','font-size':15,'font-weight':800,fill:C.char});
   t.textContent = (state.name?state.name+' · ':'') + clockText();
   g.appendChild(t);
+  tag.appendChild(g);
+  const textW=(t.getComputedTextLength && t.getComputedTextLength()) || (t.textContent.length * 9.2);
+  const iconX=Math.max(124, Math.ceil(textW + 22));
+  bg.setAttribute('width', String(iconX + 26));
   // 날씨 아이콘 — 구름은 뭉게구름(도형 합침)
-  const ig=el('g',{transform:'translate(124 -1)'});
+  const ig=el('g',{transform:`translate(${iconX} -1)`});
   const cl='#c2cccb';
   if(weather==='rain'){ ig.appendChild(cloudShape(0,-3,0.62,cl));
     [[-6,4],[0,5],[6,4]].forEach(o=>ig.appendChild(el('line',{x1:o[0],y1:o[1],x2:o[0]-2.5,y2:o[1]+7,stroke:C.rain,'stroke-width':1.8,'stroke-linecap':'round'})));
@@ -608,7 +645,6 @@ function drawTag(){
     for(let k=0;k<8;k++){const a=k*Math.PI/4;ig.appendChild(el('line',{x1:Math.cos(a)*8,y1:Math.sin(a)*8,x2:Math.cos(a)*11,y2:Math.sin(a)*11,stroke:C.must,'stroke-width':1.6,'stroke-linecap':'round'}));}
   }
   g.appendChild(ig);
-  tag.appendChild(g);
 }
 
 /* ---------- 생성형 음악 ---------- */
@@ -670,24 +706,79 @@ scene.addEventListener('pointerdown',e=>{
   plantG.classList.remove('poke'); void plantG.offsetWidth; plantG.classList.add('poke');
 });
 document.getElementById('mute').addEventListener('click',e=>{ e.stopPropagation(); setMuted(!state.muted); });
+function playWaterDrop(){
+  if(state.muted || !AC) return;
+  const now=AC.currentTime;
+  [523.25, 659.25, 783.99].forEach((freq, idx)=>{
+    const t=now+idx*0.075;
+    const o=AC.createOscillator(); o.type='sine'; o.frequency.setValueAtTime(freq,t);
+    o.frequency.exponentialRampToValueAtTime(freq*1.12,t+0.08);
+    const g=AC.createGain(); g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(0.06,t+0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.26);
+    o.connect(g); g.connect(master); if(master.conv) g.connect(master.conv);
+    o.start(t); o.stop(t+0.28);
+  });
+}
+function spawnWaterDrops(){
+  const wf=document.getElementById('waterfx'); if(!wf) return;
+  while(wf.firstChild) wf.removeChild(wf.firstChild);
+  const xs=[134,143,150,158,166];
+  xs.forEach((x,i)=>{
+    const dy=BASE_Y-16+(i%2)*4;
+    const drop=el('path',{
+      d:`M${x} ${dy-8} Q${x+3.5} ${dy-2} ${x} ${dy+2} Q${x-3.5} ${dy-2} ${x} ${dy-8} Z`,
+      fill:'#5ea1b8', opacity:'0', class:'wdrop',
+      style:`animation-delay:${i*0.07}s`
+    });
+    wf.appendChild(drop);
+  });
+  setTimeout(()=>{ if(wf) while(wf.firstChild) wf.removeChild(wf.firstChild); }, 1200);
+}
 document.getElementById('water').addEventListener('click',e=>{ e.stopPropagation();
   state.watered=(state.watered||0)+1; save(state);
   plantG.classList.remove('poke'); void plantG.offsetWidth; plantG.classList.add('poke');
+  spawnWaterDrops();
+  playWaterDrop();
   toast('물 줬어요 🌱 (안 줘도 자라요)');
 });
-document.getElementById('info').addEventListener('click',e=>{ e.stopPropagation();
-  const days=Math.floor((Date.now()-state.plantedAt)/DAY);
-  toast(`${state.name||'이 아이'} · 함께한 지 ${days}일`);
-});
+const POT_COLORS=[['벽돌',C.brick],['청록',C.teal],['겨자',C.must],['남색',C.blue]];
+const WX_LABEL={clear:'맑음',cloud:'흐림',rain:'비',snow:'눈'};
+function openInfo(){
+  const gVal=Math.max(0,growth());
+  const days=Math.max(0,Math.floor((Date.now()-state.plantedAt)/DAY));
+  const pct=Math.min(100,Math.round(gVal*100));
+  const left=Math.max(0,Math.ceil(BLOOM_DAYS*(1-Math.min(1,gVal))));
+  document.getElementById('info-title').textContent=state.name||'이 아이';
+  document.getElementById('info-sub').textContent=pct>=100?'활짝 만개했어요 🌸':`성장 ${pct}% · 만개까지 약 ${left}일`;
+  document.getElementById('info-prog').style.width=`${pct}%`;
+  document.getElementById('info-days').textContent=`${days}일째`;
+  document.getElementById('info-water').textContent=`${state.watered||0}번`;
+  document.getElementById('info-wx').textContent=WX_LABEL[weather]||'맑음';
+  const pal=document.getElementById('potpal'); pal.innerHTML='';
+  POT_COLORS.forEach(([label,col])=>{
+    const s=document.createElement('div');
+    s.className='potsw'+(state.potColor===col?' on':'');
+    s.style.background=col; s.title=label;
+    s.onclick=()=>{ state.potColor=col; save(state); build(); openInfo(); toast(`화분 색을 '${label}'로 바꿨어요`); };
+    pal.appendChild(s);
+  });
+  document.getElementById('infodlg').classList.add('on');
+}
+document.getElementById('info').addEventListener('click',e=>{ e.stopPropagation(); openInfo(); });
+document.getElementById('infoclose').addEventListener('click',()=>document.getElementById('infodlg').classList.remove('on'));
+document.getElementById('infodlg').addEventListener('click',e=>{ if(e.target.id==='infodlg') e.target.classList.remove('on'); });
+document.getElementById('info-rename').addEventListener('click',()=>{ document.getElementById('infodlg').classList.remove('on'); openName(); });
 // 이름 짓기
 const dlg=document.getElementById('namedlg');
-document.getElementById('tag')&&0;
 scene.addEventListener('dblclick',()=>openName());
 function openName(){ dlg.classList.add('on'); const inp=document.getElementById('nameinput'); inp.value=state.name||''; setTimeout(()=>inp.focus(),50); }
-document.getElementById('namego').addEventListener('click',()=>{
+function saveName(){
   const v=document.getElementById('nameinput').value.trim();
   state.name=v; save(state); dlg.classList.remove('on'); drawTag(); if(v)toast(`'${v}' 반가워요`);
-});
+}
+document.getElementById('namego').addEventListener('click',saveName);
+document.getElementById('nameinput').addEventListener('keydown',e=>{ if(e.key==='Enter') saveName(); });
 dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.classList.remove('on'); });
 
 /* ---------- 꽃 선택 메뉴 ---------- */
@@ -737,10 +828,16 @@ function fredraw(){ const cv=document.getElementById('fcanvas'); fctx.clearRect(
     if(s.pts.length===1)fctx.lineTo(s.pts[0].x+0.1,s.pts[0].y); fctx.stroke(); fctx.restore(); } }
 function initFCanvas(){ const cv=document.getElementById('fcanvas'); fctx=cv.getContext('2d');
   const r=cv.getBoundingClientRect(); fdpr=Math.min(window.devicePixelRatio||1,2.5);
-  cv.width=Math.round(r.width*fdpr); cv.height=Math.round(r.height*fdpr); fstrokes=[]; fredraw();
+  cv.width=Math.round(r.width*fdpr); cv.height=Math.round(r.height*fdpr);
+  const cx=cv.width/2, cy=cv.height*0.44, R=Math.min(cv.width,cv.height)*0.33;
+  fstrokes = (Array.isArray(state.customF) && state.customF.length)
+    ? state.customF.map(s=>({col:s.col, sz:(s.sz*R)/fdpr, pts:s.pts.map(p=>({x:cx+p[0]*R, y:cy+p[1]*R}))}))
+    : [];
+  fredraw();
   cv.onpointerdown=e=>{ e.preventDefault(); fdrawing=true; fcur={col:fcol,sz:fsz,pts:[fpos(e,cv)]}; fstrokes.push(fcur); fredraw(); };
   cv.onpointermove=e=>{ if(!fdrawing)return; e.preventDefault(); fcur.pts.push(fpos(e,cv)); fredraw(); };
   window.addEventListener('pointerup',()=>{ fdrawing=false; }); }
+document.getElementById('fdraw-undo').addEventListener('click',()=>{ if(fstrokes.length){ fstrokes.pop(); fredraw(); } });
 document.getElementById('fdraw-clear').addEventListener('click',()=>{ fstrokes=[]; fredraw(); });
 document.getElementById('fdraw-save').addEventListener('click',()=>{
   const cv=document.getElementById('fcanvas'),cx=cv.width/2,cy=cv.height*0.44,R=Math.min(cv.width,cv.height)*0.33;
